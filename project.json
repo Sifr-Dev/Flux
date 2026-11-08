@@ -1,5 +1,6 @@
 {
   "name": "Flux",
+  "version": "1.0.0",
   "description": "Kafka-protocol event streaming broker with a crash-safe segmented log and consumer groups",
   "stack": [
     "go"

@@ -4,7 +4,7 @@
 
 **English** | [العربية](README.ar.md)
 
-Flux is an experimental single-node event streaming broker written in Go that
+Flux is a single-node event streaming broker written in Go that
 speaks the Kafka wire protocol. It stores records in a crash-safe segmented log,
 serves long-polling fetches, and implements the classic consumer-group protocol:
 join, sync, heartbeat, leave, generation fencing and committed offsets. Existing

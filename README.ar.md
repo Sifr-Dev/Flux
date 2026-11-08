@@ -1,6 +1,6 @@
 <div dir="rtl" align="right">
 
-<img src="assets/mark.svg" alt="Sifr" width="96" align="left">
+<p align="center"><img src="assets/brand/product.svg" alt="Flux" width="64" height="64"></p>
 
 # Flux
 
@@ -171,6 +171,8 @@ make fmt-check
 تشمل اختبارات الوسيط اختبارات على مستوى البروتوكول السلكي الخام، واختبارات
 تشغيل بيني مع franz-go. وfranz-go اعتمادية للاختبار فقط، لا يستوردها الوسيط ولا
 العميل ولا سطر الأوامر. راجع [التحقّق](docs/verification.md) للقائمة الكاملة.
+
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/flux/">Flux</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## الترخيص
 

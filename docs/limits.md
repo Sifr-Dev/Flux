@@ -1,5 +1,7 @@
 # Limits
 
+**English** | [العربية](ar/limits.md)
+
 Flux is deliberately narrow. This page records the boundaries of the current
 implementation so they are not discovered in production.
 

@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [العربية](ar/architecture.md)
+
 Flux is one Go process that owns one data directory and listens on one TCP port.
 There is no cluster, no controller quorum and no replication. Every topic
 partition is an independent append-only log, and the broker keeps the Kafka

@@ -1,5 +1,7 @@
 # Benchmarks
 
+**English** | [العربية](ar/benchmarks.md)
+
 The harness starts a Flux broker in the same process, connects a client over
 loopback TCP, and runs produce, fetch and latency workloads. Every case writes to
 a fresh topic and verifies the stored record count with ListOffsets before it

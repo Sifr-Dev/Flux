@@ -189,8 +189,8 @@ partition, 8 MiB fetches, 100 ms max wait): **244,221 rec/s, 238.50 MiB/s**
 ### Benchmark limits
 
 - Loopback single-host numbers include client and broker on the same cores; they
-  are not a cluster benchmark and not a Kafka comparison. **Apache Kafka was not
-  run on this host, so no comparison is reported.**
+  are not a cluster benchmark and not a Kafka comparison. **I did not run Apache
+  Kafka for a comparison, so none is reported.**
 - Records are uncompressed. Flux rejects compressed batches by design, so
   compression throughput is not measured.
 - fsync=never acknowledges data in the OS page cache; those rates measure

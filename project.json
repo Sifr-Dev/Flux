@@ -1,0 +1,9 @@
+{
+  "name": "Flux",
+  "description": "Kafka-protocol event streaming broker with a crash-safe segmented log and consumer groups",
+  "stack": [
+    "go"
+  ],
+  "status": "experimental",
+  "primary_language": "Go"
+}

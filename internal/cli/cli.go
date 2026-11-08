@@ -20,8 +20,9 @@ import (
 	"github.com/Sifr-Dev/Flux/internal/storage"
 )
 
-// Version is the Flux release version.
-const Version = "1.0.0"
+// Version is the Flux release version. Release builds override it with
+// -ldflags "-X github.com/Sifr-Dev/Flux/internal/cli.Version=<version>".
+var Version = "1.0.0"
 
 // Run dispatches a CLI invocation and returns a process exit code.
 func Run(args []string, stdout, stderr io.Writer) int {

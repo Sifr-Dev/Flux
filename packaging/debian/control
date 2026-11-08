@@ -1,0 +1,26 @@
+Source: flux
+Section: net
+Priority: optional
+Maintainer: Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+               golang-go (>= 2:1.26~)
+Standards-Version: 4.7.4
+Rules-Requires-Root: no
+Homepage: https://github.com/Sifr-Dev/Flux
+Vcs-Git: https://github.com/Sifr-Dev/Flux.git
+Vcs-Browser: https://github.com/Sifr-Dev/Flux
+
+Package: flux
+Architecture: any
+Depends: ${misc:Depends}
+Description: single-node event streaming broker speaking the Kafka protocol
+ Flux is an experimental single-node event streaming broker written in Go.
+ It speaks the Kafka wire protocol, stores records in a crash-safe segmented
+ log, serves long-polling fetches and implements the classic consumer-group
+ protocol: join, sync, heartbeat, leave, generation fencing and committed
+ offsets.
+ .
+ Flux is intended for local development, CI pipelines and embedded event
+ streams where a full Kafka cluster is more infrastructure than the job
+ needs. It is not a drop-in replacement for Apache Kafka: one node, no
+ replication, no transactions and no compression.

@@ -1,5 +1,7 @@
-flux (0.1.0-1) unstable; urgency=medium
+flux (1.0.0-1) unstable; urgency=medium
 
-  * Initial package.
+  * New upstream release 1.0.0.
+  * Build from the v1.0.0 tag. It declares the version as a var, so the
+    linker stamps 1.0.0 and the recipe needs no backport patch.
 
- -- Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>  Thu, 03 Dec 2026 00:00:00 +0000
+ -- Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>  Thu, 03 Dec 2026 02:10:00 +0000

@@ -6,15 +6,15 @@
 
 buildGoModule rec {
   pname = "flux";
-  version = "0.1.0";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "Sifr-Dev";
     repo = "Flux";
     tag = "v${version}";
-    # NAR hash of the v0.1.0 tag tree. The tarball itself is
-    # 10b9c420bde90c7b49179ff0f10d494591897577ca7e6939a9f4903c2884a3ab.
-    hash = "sha256-qGg6TW7P3VIIsoKCeoQoAHmp0UbWRIBUmtErSw8FH2Q=";
+    # NAR hash of the v1.0.0 tag tree. The tarball itself is
+    # d1c01190fe56680750e430b03c97f7b0ac8c312f5a64a3ac255c4ab63e394885.
+    hash = "sha256-7hABq5vKymgn75R9qiiCULTxV7xFGqANAlLNDAW11rE=";
   };
 
   # cmd/flux imports only the standard library. The franz-go requirement is
@@ -23,13 +23,6 @@ buildGoModule rec {
   vendorHash = "sha256-I3PSLqoR4bNchtlVmAKc8tKZQs8Qhwau4fV+eIoe4H0=";
 
   subPackages = [ "cmd/flux" ];
-
-  # The v0.1.0 tag declares Version as a const, so the linker cannot stamp it.
-  # Current main makes it a var; backport that one line for this recipe.
-  postPatch = ''
-    substituteInPlace internal/cli/cli.go \
-      --replace-fail 'const Version = "1.0.0"' 'var Version = "1.0.0"'
-  '';
 
   ldflags = [
     "-s"

@@ -1,15 +1,14 @@
-# Built from the v0.1.0 tag tarball:
-#   SHA256 (flux-0.1.0.tar.gz) = 10b9c420bde90c7b49179ff0f10d494591897577ca7e6939a9f4903c2884a3ab
+# Built from the v1.0.0 tag tarball:
+#   SHA256 (flux-1.0.0.tar.gz) = d1c01190fe56680750e430b03c97f7b0ac8c312f5a64a3ac255c4ab63e394885
 %global debug_package %{nil}
 
 Name:           flux
-Version:        0.1.0
+Version:        1.0.0
 Release:        1%{?dist}
 Summary:        Single-node event streaming broker speaking the Kafka protocol
 License:        MIT
 URL:            https://github.com/Sifr-Dev/Flux
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-Patch0:         flux-version-overridable.patch
 BuildRequires:  golang >= 1.26
 
 %description
@@ -25,7 +24,7 @@ needs. It is not a drop-in replacement for Apache Kafka: one node, no
 replication, no transactions and no compression.
 
 %prep
-%autosetup -n Flux-%{version} -p1
+%autosetup -n Flux-%{version}
 
 %build
 export GOTOOLCHAIN=local
@@ -50,5 +49,6 @@ install -Dpm 0755 bin/flux %{buildroot}%{_bindir}/flux
 %doc README.md README.ar.md
 
 %changelog
-* Thu Dec 03 2026 Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com> - 0.1.0-1
-- Initial package
+* Thu Dec 03 2026 Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com> - 1.0.0-1
+- New upstream release 1.0.0
+- Drop the version-overridable backport; the tag declares Version as a var

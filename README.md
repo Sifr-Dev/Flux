@@ -1,5 +1,9 @@
 # Flux
 
+<img src="assets/negative-mark.svg" alt="Negative" width="64" height="64">
+
+**English** | [العربية](README.ar.md)
+
 Flux is a single-node, Kafka-wire-protocol event streaming broker written in Go.
 It stores records in a crash-safe segmented log and implements the classic
 Kafka consumer-group protocol (join, sync, heartbeat, leave, committed offsets).

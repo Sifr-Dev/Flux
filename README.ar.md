@@ -32,6 +32,14 @@ make build
 
 يكتب البناء `bin/flux` و`bin/fluxbench`.
 
+## الإصدارات
+
+الإصدار الحالي هو 1.0.0. تُرفَق الأرشيفات الثابتة لمنصّات linux amd64/arm64
+وdarwin amd64/arm64 وwindows amd64، مع ملف `SHA256SUMS`، بـ
+[إصدار GitHub](https://github.com/Sifr-Dev/Flux/releases/tag/v1.0.0).
+ويطبع `flux version` العبارة `flux 1.0.0`. راجع
+[سجل التغييرات](CHANGELOG.md).
+
 ## البدء السريع
 
 شغّل الوسيط:
@@ -158,6 +166,7 @@ events	0	3
 - [قياسات الأداء](docs/benchmarks.md): الإنتاجية وزمن الاستجابة المقاسان على جهاز
   Linux واحد.
 - [الحدود](docs/limits.md): الحدود التشغيلية وحدود البروتوكول.
+- [سجل التغييرات](CHANGELOG.md): ملاحظات إصدار 1.0.0.
 
 ## الاختبار
 

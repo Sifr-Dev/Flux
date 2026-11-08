@@ -1,23 +1,52 @@
 # Flux
 
-<img src="assets/negative-mark.svg" alt="Negative" width="64" height="64">
-
 **English** | [العربية](README.ar.md)
 
-Flux is a single-node, Kafka-wire-protocol event streaming broker written in Go.
-It stores records in a crash-safe segmented log and implements the classic
-Kafka consumer-group protocol (join, sync, heartbeat, leave, committed offsets).
+An experimental single-node event streaming broker in Go that speaks the Kafka
+wire protocol. It keeps records in a crash-safe segmented log and implements the
+classic consumer-group protocol (join, sync, heartbeat, leave, committed
+offsets). Existing Kafka clients can connect if they stay inside the advertised
+API versions.
 
-Flux is an experiment in how much of the Kafka protocol a small, readable
-codebase can implement correctly. It is not a drop-in replacement for Apache
-Kafka: it is single-node, replication and transactions are not implemented,
-and only the API subset below is advertised.
+Go 1.26 or newer and `make`.
 
-## Status
+It asks how much of Kafka a small, readable codebase can implement correctly. It
+is not a replacement for Apache Kafka: one node, no replication, no transactions.
 
-Experimental. `go test -race ./...` passes. Throughput and latency benchmarks
-are produced by `cmd/fluxbench`, which writes a report with its host and
-methodology notes to `benchmarks/results.json`.
+## Limitations
+
+- Single node. No replication, no leader election, no transactions.
+- Only the API subset listed below is advertised. Clients that need anything
+  else fail.
+- Experimental: no production use is claimed.
+- Compression, ACLs and flexible versions other than ApiVersions v3 are not
+  implemented.
+
+## Install
+
+From source:
+
+```sh
+git clone https://github.com/Sifr-Dev/Flux.git
+cd Flux
+make build
+```
+
+## Quick start
+
+```sh
+./bin/flux broker --listen 127.0.0.1:9092 --data-dir ./flux-data
+```
+
+In another shell:
+
+```sh
+./bin/flux topic create --topic events --partitions 3
+./bin/flux produce --topic events --count 1000 --size 128 --batch-size 100
+./bin/flux topic describe --topic events
+./bin/flux consume --topic events --from earliest --max 100
+./bin/flux consume --topic events --group workers --from earliest --max 100
+```
 
 ## Implemented API subset
 
@@ -43,23 +72,6 @@ methodology notes to `benchmarks/results.json`.
 Everything outside these ranges is rejected. Compression (gzip, snappy, lz4,
 zstd), transactions, replication, ACLs, and flexible versions other than
 ApiVersions v3 are **not** implemented.
-
-## Quick start
-
-```sh
-make build
-./bin/flux broker --listen 127.0.0.1:9092 --data-dir ./flux-data
-```
-
-In another shell:
-
-```sh
-./bin/flux topic create --topic events --partitions 3
-./bin/flux produce --topic events --count 1000 --size 128 --batch-size 100
-./bin/flux topic describe --topic events
-./bin/flux consume --topic events --from earliest --max 100
-./bin/flux consume --topic events --group workers --from earliest --max 100
-```
 
 Any Kafka client that stays inside the advertised versions can connect. The
 interop tests drive Flux with [franz-go](https://github.com/twmb/franz-go),
@@ -115,14 +127,13 @@ make bench     # writes benchmarks/results.json
 ### Measured run
 
 `benchmarks/results.json` records the full report (including per-case parameters
-and the harness's methodology and limitations). The run below used commit
-`f645caa`, fsync=never unless a row says otherwise, acks=1, no keys, and
-fixed-size ASCII values. Every case verified the broker's stored record count
-with ListOffsets before reporting.
+and the harness's methodology and limits). The run below used fsync=never unless
+a row says otherwise, acks=1, no keys, and fixed-size ASCII values. Every case
+verified the broker's stored record count with ListOffsets before reporting.
 
 | | |
 | --- | --- |
-| Host | `mobilis` |
+| Host | one Linux machine, broker and clients on loopback |
 | CPU | AMD Ryzen 7 7435HS, 16 hardware threads |
 | Memory | 15 GiB |
 | Kernel | 7.3.4-zen2-2-zen |
@@ -175,7 +186,7 @@ partition, 8 MiB fetches, 100 ms max wait): **244,221 rec/s, 238.50 MiB/s**
   data directory; each append waits for both segment and index fsync.
 - Percentiles are nearest-rank from one run and are not confidence intervals.
 
-### Limitations
+### Benchmark limits
 
 - Loopback single-host numbers include client and broker on the same cores; they
   are not a cluster benchmark and not a Kafka comparison. **Apache Kafka was not

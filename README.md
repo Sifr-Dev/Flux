@@ -29,6 +29,13 @@ make build
 
 The build writes `bin/flux` and `bin/fluxbench`.
 
+## Releases
+
+Flux 1.0.0 is the current release. Static archives for linux amd64/arm64,
+darwin amd64/arm64 and windows amd64, plus `SHA256SUMS`, are attached to the
+[GitHub Release](https://github.com/Sifr-Dev/Flux/releases/tag/v1.0.0).
+`flux version` prints `flux 1.0.0`. See the [changelog](CHANGELOG.md).
+
 ## Quick start
 
 Start the broker:
@@ -157,6 +164,7 @@ advertised range, closes the connection without a Kafka error response.
 - [Benchmarks](docs/benchmarks.md): measured throughput and latency on one
   Linux host.
 - [Limits](docs/limits.md): operational and protocol boundaries.
+- [Changelog](CHANGELOG.md): the 1.0.0 release notes.
 
 ## Testing
 

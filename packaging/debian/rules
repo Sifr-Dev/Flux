@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+
+# Build the single binary from source. Flux's command package has no
+# third-party imports, so the build itself needs no network access.
+export GOTOOLCHAIN = local
+export GOFLAGS = -mod=mod
+export CGO_ENABLED = 0
+
+# Upstream version without the Debian revision, for the linker stamp.
+VERSION := $(shell dpkg-parsechangelog -S Version | sed 's/-[^-]*$$//')
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -trimpath -buildvcs=false \
+		-ldflags "-X github.com/Sifr-Dev/Flux/internal/cli.Version=$(VERSION)" \
+		-o bin/flux ./cmd/flux
+
+# The broker interoperability tests are the only tests that import franz-go.
+# Run the suites that build from the module itself; the full suite (including
+# the franz-go interop test) runs in CI with its network-backed module cache.
+override_dh_auto_test:
+	go test ./internal/protocol ./internal/storage ./internal/record \
+		./internal/cli ./internal/client
+
+override_dh_auto_install:
+	install -Dm755 bin/flux debian/flux/usr/bin/flux

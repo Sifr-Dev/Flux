@@ -1,0 +1,14 @@
+Description: make the release version overridable at link time
+ The v0.1.0 tag declares Version as a const, so the linker's -X flag is
+ silently ignored and the installed binary reports 1.0.0 while the package
+ is 0.1.0. Current main promotes it to a var for exactly this purpose;
+ backport that one-line change so the package can stamp its own version.
+Author: Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>
+Forwarded: https://github.com/Sifr-Dev/Flux/commit/e60c72f
+Last-Update: 2026-12-03
+---
+--- a/internal/cli/cli.go
++++ b/internal/cli/cli.go
+@@ -24 +24 @@
+-const Version = "1.0.0"
++var Version = "1.0.0"

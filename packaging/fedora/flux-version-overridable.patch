@@ -1,0 +1,5 @@
+--- a/internal/cli/cli.go
++++ b/internal/cli/cli.go
+@@ -24 +24 @@
+-const Version = "1.0.0"
++var Version = "1.0.0"

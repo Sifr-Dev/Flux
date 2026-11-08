@@ -1,0 +1,138 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+# Default to read-only; only the publishing job widens to contents: write.
+permissions:
+  contents: read
+
+env:
+  # Pin the toolchain to the go directive in go.mod; never fetch another one.
+  GOTOOLCHAIN: local
+  GOFLAGS: -mod=readonly
+  LC_ALL: C
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test -race -count=1 -timeout 600s ./...
+
+  build:
+    name: Build ${{ matrix.goos }}/${{ matrix.goarch }}
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - goos: linux
+            goarch: amd64
+          - goos: linux
+            goarch: arm64
+          - goos: darwin
+            goarch: amd64
+          - goos: darwin
+            goarch: arm64
+          - goos: windows
+            goarch: amd64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build archive
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          name="flux_${version}_${GOOS}_${GOARCH}"
+          bin="flux"
+          if [ "$GOOS" = "windows" ]; then
+            bin="flux.exe"
+          fi
+
+          # Normalise archive metadata so the same commit yields the same bytes.
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export SOURCE_DATE_EPOCH
+
+          mkdir -p "dist/$name"
+          CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" go build \
+            -trimpath \
+            -ldflags "-s -w -X github.com/Sifr-Dev/Flux/internal/cli.Version=${version}" \
+            -o "dist/$name/$bin" ./cmd/flux
+          cp README.md README.ar.md LICENSE "dist/$name/"
+
+          find "dist/$name" -exec touch -d "@${SOURCE_DATE_EPOCH}" {} +
+
+          case "$GOOS" in
+            windows)
+              (cd dist && zip -X -9 -r "$name.zip" "$name")
+              ;;
+            *)
+              tar -C dist --sort=name --owner=0 --group=0 --numeric-owner \
+                --mtime="@${SOURCE_DATE_EPOCH}" -cf - "$name" | gzip -9 -n > "dist/$name.tar.gz"
+              ;;
+          esac
+
+      - name: Verify version stamping
+        if: matrix.goos == 'linux' && matrix.goarch == 'amd64'
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          out="$("./dist/flux_${version}_linux_amd64/flux" version)"
+          echo "$out"
+          test "$out" = "flux ${version}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flux-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Generate SHA256SUMS
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum -- *.tar.gz *.zip > SHA256SUMS
+          sha256sum -c --strict --quiet SHA256SUMS
+          cat SHA256SUMS
+      - name: Attach archives to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Flux ${{ github.ref_name }}
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/SHA256SUMS
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}

@@ -164,6 +164,7 @@ advertised range, closes the connection without a Kafka error response.
 - [Benchmarks](docs/benchmarks.md): measured throughput and latency on one
   Linux host.
 - [Limits](docs/limits.md): operational and protocol boundaries.
+- [Documentation in Arabic](docs/ar/): the deep documents in Arabic.
 - [Changelog](CHANGELOG.md): the 1.0.0 release notes.
 
 ## Testing

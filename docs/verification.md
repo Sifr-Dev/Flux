@@ -1,5 +1,7 @@
 # Verification
 
+**English** | [العربية](ar/verification.md)
+
 Flux is verified at three levels: unit tests for the log, record and protocol
 layers, in-process integration tests for the broker, and interoperability tests
 that drive the broker with independent Kafka clients. The full suite runs without

@@ -5,5 +5,6 @@
     "go"
   ],
   "status": "experimental",
+  "license": "MIT",
   "primary_language": "Go"
 }

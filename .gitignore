@@ -4,3 +4,6 @@ dist/
 *.test
 *.out
 flux-data/
+
+# generated dependencies
+node_modules/

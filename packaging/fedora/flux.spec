@@ -49,6 +49,6 @@ install -Dpm 0755 bin/flux %{buildroot}%{_bindir}/flux
 %doc README.md README.ar.md
 
 %changelog
-* Thu Dec 03 2026 Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com> - 1.0.0-1
+* Thu Dec 03 2026 Mohamed Salahy <salahy@tutanota.com> - 1.0.0-1
 - New upstream release 1.0.0
 - Drop the version-overridable backport; the tag declares Version as a var

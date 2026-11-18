@@ -1,7 +1,7 @@
 Source: flux
 Section: net
 Priority: optional
-Maintainer: Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>
+Maintainer: Mohamed Salahy <salahy@tutanota.com>
 Build-Depends: debhelper-compat (= 13),
                golang-go (>= 2:1.26~)
 Standards-Version: 4.7.4

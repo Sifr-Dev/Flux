@@ -58,7 +58,7 @@ installed_size=$(du -sk "$stage" | cut -f1)
 	printf 'Package: flux\n'
 	printf 'Version: %s\n' "$DEB_VERSION"
 	printf 'Architecture: %s\n' "$arch"
-	printf 'Maintainer: Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>\n'
+	printf 'Maintainer: Mohamed Salahy <salahy@tutanota.com>\n'
 	printf 'Installed-Size: %s\n' "$installed_size"
 	printf 'Section: net\n'
 	printf 'Priority: optional\n'

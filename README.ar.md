@@ -2,26 +2,54 @@
 
 # Flux
 
-**وسيط بثّ أحداث وحيد العقدة يتكلّم بروتوكول Kafka السلكي، مكتوب بـ Go.**
-
-<img src="assets/negative-mark.svg" alt="Negative" width="64" height="64">
-
 [English](README.md) | **العربية**
 
-يخزّن Flux السجلات في سجل مُجزَّأ آمن ضد الانهيار، ويُنفّذ بروتوكول مجموعات
-المستهلكين الكلاسيكي في Kafka (join، sync، heartbeat، leave، والإزاحات
-المُلتزَمة).
+وسيط بث أحداث تجريبي بعقدة واحدة بلغة Go يتحدث بروتوكول Kafka. يحفظ السجلات في
+سجل مقسّم إلى مقاطع يتحمل الأعطال، وينفّذ بروتوكول مجموعات المستهلكين الكلاسيكي
+(الانضمام والمزامنة ونبضات الحياة والمغادرة والإزاحات المحفوظة). تستطيع عملاء
+Kafka الحالية الاتصال به إن بقيت ضمن إصدارات الواجهة المعلنة.
 
-Flux تجربة في مقدار ما يستطيع كود صغير ومقروء أن يُنفّذه من بروتوكول Kafka
-تنفيذًا صحيحًا. وهو ليس بديلًا مباشرًا لـ Apache Kafka: فهو وحيد العقدة،
-والنسخ المتماثل (replication) والمعاملات غير مُنفَّذين، ولا يُعلن إلا مجموعة
-الـ API أدناه.
+يتطلب Go بإصدار 1.26 أو أحدث و`make`.
 
-## الحالة
+يسأل: كم من Kafka يمكن لشيفرة صغيرة مقروءة أن تنفّذه بشكل صحيح؟ وهو ليس بديلًا
+عن Apache Kafka: عقدة واحدة، بلا نسخ متماثل ولا معاملات.
 
-تجريبي. `go test -race ./...` ينجح. ويُنتج `cmd/fluxbench` قياسات الإنتاجية وزمن
-الاستجابة، ويكتب تقريرًا مع ملاحظات المضيف والمنهجية إلى
-`benchmarks/results.json`.
+## الحدود
+
+- عقدة واحدة. لا نسخ متماثل ولا انتخاب قائد ولا معاملات.
+- تُعلن مجموعة فرعية فقط من الواجهة أدناه، وأي عميل يحتاج غيرها سيفشل.
+- تجريبي: لا ادعاء بالاستخدام في الإنتاج.
+- لا ضغط ولا قوائم تحكّم (ACLs) ولا إصدارات مرنة غير ApiVersions v3.
+
+## التثبيت
+
+من المصدر:
+
+```sh
+git clone https://github.com/Sifr-Dev/Flux.git
+cd Flux
+make build
+```
+
+## البدء السريع
+
+```sh
+./bin/flux broker --listen 127.0.0.1:9092 --data-dir ./flux-data
+```
+
+وفي صدفة أخرى:
+
+```sh
+./bin/flux topic create --topic events --partitions 3
+./bin/flux produce --topic events --count 1000 --size 128 --batch-size 100
+./bin/flux topic describe --topic events
+./bin/flux consume --topic events --from earliest --max 100
+./bin/flux consume --topic events --group workers --from earliest --max 100
+```
+
+أي عميل Kafka يبقى داخل الإصدارات المُعلنة يستطيع الاتصال. تقود اختبارات
+التشغيل البيني Flux عبر [franz-go](https://github.com/twmb/franz-go)، وهو
+اعتمادية للاختبار فقط؛ لا يستورده الوسيط ولا العميل ولا سطر الأوامر.
 
 ## مجموعة الـ API المُنفَّذة
 
@@ -47,27 +75,6 @@ Flux تجربة في مقدار ما يستطيع كود صغير ومقروء �
 كل ما يخرج عن هذه النطاقات يُرفض. الضغط (gzip، snappy، lz4، zstd)، والمعاملات،
 والنسخ المتماثل، وقوائم التحكّم (ACLs)، والإصدارات المرنة غير ApiVersions v3
 **غير مُنفَّذة**.
-
-## البدء السريع
-
-```sh
-make build
-./bin/flux broker --listen 127.0.0.1:9092 --data-dir ./flux-data
-```
-
-وفي صدفة أخرى:
-
-```sh
-./bin/flux topic create --topic events --partitions 3
-./bin/flux produce --topic events --count 1000 --size 128 --batch-size 100
-./bin/flux topic describe --topic events
-./bin/flux consume --topic events --from earliest --max 100
-./bin/flux consume --topic events --group workers --from earliest --max 100
-```
-
-أي عميل Kafka يبقى داخل الإصدارات المُعلنة يستطيع الاتصال. تقود اختبارات
-التشغيل البيني Flux عبر [franz-go](https://github.com/twmb/franz-go)، وهو
-اعتمادية للاختبار فقط؛ لا يستورده الوسيط ولا العميل ولا سطر الأوامر.
 
 ## البنية
 
@@ -119,13 +126,13 @@ make bench     # writes benchmarks/results.json
 ### تشغيل مُقاس
 
 يسجّل `benchmarks/results.json` التقرير الكامل (بما فيه معاملات كل حالة ومنهجية
-الأداة وقيودها). استُخدم في التشغيل أدناه الالتزام `f645caa`، وfsync=never ما لم
-يذكر الصف خلاف ذلك، وacks=1، وبلا مفاتيح، وقيم ASCII ثابتة الحجم. وتحقّقت كل حالة
-من عدد السجلات المخزَّنة في الوسيط عبر ListOffsets قبل الإبلاغ.
+الأداة وحدودها). استُخدم في التشغيل أدناه fsync=never ما لم يذكر الصف خلاف ذلك،
+وacks=1، وبلا مفاتيح، وقيم ASCII ثابتة الحجم. وتحقّقت كل حالة من عدد السجلات
+المخزَّنة في الوسيط عبر ListOffsets قبل الإبلاغ.
 
 | | |
 | --- | --- |
-| المضيف | `mobilis` |
+| المضيف | جهاز Linux واحد، الوسيط والعملاء على loopback |
 | المعالج | AMD Ryzen 7 7435HS، 16 خيطًا عتاديًا |
 | الذاكرة | 15 GiB |
 | النواة | 7.3.4-zen2-2-zen |
@@ -177,7 +184,7 @@ make bench     # writes benchmarks/results.json
   إلحاق ينتظر fsync للمقطع والفهرس معًا.
 - المئينات nearest-rank من تشغيل واحد وليست فترات ثقة.
 
-### القيود
+### حدود القياس
 
 - أرقام loopback على مضيف واحد تضمّ العميل والوسيط على الأنوية نفسها؛ وهي ليست
   قياسًا عنقوديًا ولا مقارنة مع Kafka. **لم يُشغَّل Apache Kafka على هذا المضيف،

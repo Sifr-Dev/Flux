@@ -28,7 +28,7 @@ Group:          System/Daemon
 URL:            https://github.com/Sifr-Dev/Flux
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Patch0:         flux-version-overridable.patch
-BuildRequires:  golang >= 1.26
+BuildRequires:  golang(API) >= 1.26
 
 %description
 Flux is an experimental single-node event streaming broker written in Go.

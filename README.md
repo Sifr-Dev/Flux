@@ -17,7 +17,7 @@ and no compression.
 
 Go 1.26 or newer and `make` are required to build. The quick start drives Flux
 with [kcat](https://github.com/edenhill/kcat) through Docker; any Kafka client
-that stays inside the supported API subset works the same way.
+that stays inside the supported API subset can connect the same way.
 
 ## Install
 

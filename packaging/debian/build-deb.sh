@@ -12,10 +12,10 @@ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 DEBIAN="$ROOT/packaging/debian"
 DEB_VERSION=$(dpkg-parsechangelog -l "$DEBIAN/changelog" -S Version)
 VERSION=${DEB_VERSION%-*}
-TARBALL_SHA256=10b9c420bde90c7b49179ff0f10d494591897577ca7e6939a9f4903c2884a3ab
+TARBALL_SHA256=d1c01190fe56680750e430b03c97f7b0ac8c312f5a64a3ac255c4ab63e394885
 OUT=${1:-$ROOT/dist}
 
-for tool in dpkg dpkg-deb dpkg-parsechangelog go patch curl tar; do
+for tool in dpkg dpkg-deb dpkg-parsechangelog go curl tar; do
 	command -v "$tool" >/dev/null || {
 		echo "missing build tool: $tool" >&2
 		exit 1
@@ -38,11 +38,6 @@ tar xzf "$TARBALL" -C "$WORK"
 SRC="$WORK/Flux-$VERSION"
 cp -a "$DEBIAN" "$SRC/debian"
 chmod +x "$SRC/debian/rules"
-
-while IFS= read -r patch_name; do
-	case "$patch_name" in ''|'#'*) continue ;; esac
-	patch -d "$SRC" -p1 < "$SRC/debian/patches/$patch_name"
-done < "$SRC/debian/patches/series"
 
 make -C "$SRC" -f debian/rules override_dh_auto_build
 make -C "$SRC" -f debian/rules override_dh_auto_test

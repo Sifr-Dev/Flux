@@ -5,7 +5,7 @@
   "stack": [
     "go"
   ],
-  "status": "experimental",
+  "status": "released",
   "license": "MIT",
   "primary_language": "Go"
 }

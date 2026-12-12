@@ -31,9 +31,8 @@ The build writes `bin/flux` and `bin/fluxbench`.
 
 ## Releases
 
-Flux 1.0.0 is the current release. Static archives for linux amd64/arm64,
-darwin amd64/arm64 and windows amd64, plus `SHA256SUMS`, are attached to the
-[GitHub Release](https://github.com/Sifr-Dev/Flux/releases/tag/v1.0.0).
+Flux 1.0.0 is the current release. Build it from the `v1.0.0` tag with the
+commands above; no prebuilt archives are published for this version.
 `flux version` prints `flux 1.0.0`. See the [changelog](CHANGELOG.md).
 
 ## Quick start

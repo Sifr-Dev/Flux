@@ -1,15 +1,1 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_4_5521)">
-<path d="M64 0H0V64H64V0Z" fill="#020307"/>
-<path d="M64 0H0V64H64V0Z" fill="#E8EDE9"/>
-<path d="M6.66666 16H40L56 6.93335H22.6667L6.66666 16Z" fill="#020307"/>
-<path d="M6.66666 29.3333H40L56 20.2667H22.6667L6.66666 29.3333Z" fill="#020307"/>
-<path d="M6.66666 42.6666H40L56 33.6H22.6667L6.66666 42.6666Z" fill="#020307"/>
-<path d="M40 33.6L56 24.5333V42.6667L40 51.7333V33.6Z" fill="#E8EDE9"/>
-</g>
-<defs>
-<clipPath id="clip0_4_5521">
-<rect width="64" height="64" fill="white"/>
-</clipPath>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="flux emblem"><rect x="2" y="2" width="96" height="96" rx="2" fill="#FFFFFF" stroke="#11131A" stroke-width="4"/><polygon points="18,28 62,28 78,40 18,40" fill="#0D0F17"/><polygon points="82,52 38,52 22,64 82,64" fill="#008484"/><rect x="44" y="72" width="38" height="10" fill="#DC3522"/></svg>

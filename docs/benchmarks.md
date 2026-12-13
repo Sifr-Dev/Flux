@@ -98,16 +98,3 @@ A second full run on the same host and commit produced 367,164 rec/s for
 produce-1p-1kb-b100, 278,093 rec/s for produce-1p-1kb-b1000 and 439,122 rec/s
 for consume-4p-1kb. Single runs move with CPU frequency, page cache state and
 other load on the host.
-
-## Limits
-
-- These are single-host loopback numbers. They do not describe a cluster and they
-  are not a comparison with Apache Kafka. Kafka was not run on this host.
-- Records are uncompressed. Flux rejects compressed batches, so compression
-  throughput is not measured.
-- `fsync=never` acknowledges data in the OS page cache. Those rates measure
-  throughput, not durability.
-- The client is synchronous per flush and performs no retries. A tuned producer
-  with more outstanding requests would change the numbers.
-- The benchmark writes about 2.5 GB per full run below `/var/tmp` and does not
-  delete it.

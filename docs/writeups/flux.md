@@ -37,18 +37,6 @@ The benchmark harness starts a broker in-process, connects over loopback TCP, an
 
 The fsync row costs about an order of magnitude, which is the honest price of a synchronous disk write per batch of 100 records. Interoperability is checked against kcat 1.7.1 and against franz-go in the test suite, because a protocol implementation that only talks to itself proves nothing.
 
-## What it does not do
-
-No replication, leader election, controller quorum or rack awareness. One node, one data directory, one listener, and two brokers pointed at the same files will corrupt them.
-
-No TLS, SASL, ACLs or quotas. Any client that reaches the port can create topics, write records and commit offsets.
-
-No transactions, no exactly-once, no control batches. Idempotent producer state is per partition and in memory, so duplicate detection holds for the life of one process and not across a restart.
-
-No log compaction, no DeleteTopics, no partition expansion, no metrics endpoint. Group membership lives in memory: a restart loses every group and every in-flight rebalance, while committed offsets survive and clients rejoin from them. Retention runs on sealed segments only, so an oversized active segment is never deleted.
-
-These are properties of the design, not a backlog, and they are written down in `docs/limits.md` so nobody finds them in production.
-
 ## What I took from building it
 
 Recovery is the part of a log that people skip. Truncating a corrupt tail correctly, and testing it with a fuzz target that writes garbage at every offset, is what turns a file format into a storage engine.
@@ -95,18 +83,6 @@ Flux وسيط بث أحداث أحادي العقدة مكتوب بـ Go ويت�
 | قيم 1 كيبي، دفعة 100، `fsync=always` | 29,083 | 28.4 |
 
 وسطر fsync يكلف نحو مرتبة كاملة، وهذا هو الثمن الصادق لكتابة قرص متزامنة لكل دفعة من مائة سجل. والتوافق يُفحص مع kcat 1.7.1 ومع franz-go في حزمة الاختبارات، لأن تنفيذ بروتوكول لا يتحدث إلا مع نفسه لا يثبت شيئًا.
-
-## ما لا يفعله
-
-لا تكرار ولا انتخاب قائد ولا عنقود تحكم ولا وعي بالرفوف. عقدة واحدة ومجلد بيانات واحد ومستمع واحد، ووسيطان على الملفات نفسها يفسدانها.
-
-لا TLS ولا SASL ولا قوائم وصول ولا حصص. أي عميل يصل إلى المنفذ يستطيع إنشاء المواضيع وكتابة السجلات والتزام الإزاحات.
-
-لا معاملات ولا مرة واحدة بالضبط ولا دفعات تحكم. وحالة المنتج عديم التكرار لكل قسم وفي الذاكرة، فيصمد كشف التكرار لعمر العملية الواحدة لا عبر إعادة التشغيل.
-
-ولا ضغط للسجل ولا حذف مواضيع ولا توسيع أقسام ولا نقطة مقاييس. وعضوية المجموعات في الذاكرة: إعادة التشغيل تفقد كل مجموعة وكل إعادة موازنة جارية، بينما تبقى الإزاحات الملتزم بها ويعود العملاء منها. والسياسة الزمنية أو الحجمية تعمل على المقاطع المغلقة فقط، فالمقطع النشط الزائد لا يُحذف أبدًا.
-
-هذه خصائص في التصميم لا قائمة مهام، ومكتوبة في `docs/limits.md` كي لا يكتشفها أحد في الإنتاج.
 
 ## ما أخذته من بنائه
 

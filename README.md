@@ -141,19 +141,6 @@ advertised range, closes the connection without a Kafka error response.
 `ApiVersions` is the exception: an unsupported version receives a v0
 `UNSUPPORTED_VERSION` body that still lists the supported ranges.
 
-## What is not implemented
-
-- Replication, leader election, cluster membership and multi-broker metadata.
-- Transactions, exactly-once semantics and control batches.
-- Compression: gzip, snappy, lz4 and zstd batches are rejected.
-- TLS, SASL, ACLs and quotas. The listener is plaintext TCP.
-- Flexible encoding except ApiVersions v3. Other APIs use classic encoding.
-- DeleteTopics, DescribeConfigs, AlterConfigs, DeleteGroups, OffsetDelete,
-  DescribeCluster, DescribeLogDirs and the rest of the admin API.
-- Cooperative-sticky assignment and static group membership. The broker relays
-  assignments; the client-side assignors are `range` and `sticky`.
-- Log compaction, tiered storage and multiple listeners.
-
 ## Documentation
 
 - [Architecture](docs/architecture.md): segment format, recovery, request
@@ -162,7 +149,6 @@ advertised range, closes the connection without a Kafka error response.
   broker is exercised with independent clients.
 - [Benchmarks](docs/benchmarks.md): measured throughput and latency on one
   Linux host.
-- [Limits](docs/limits.md): operational and protocol boundaries.
 - [Documentation in Arabic](docs/ar/): the deep documents in Arabic.
 - [Changelog](CHANGELOG.md): the 1.0.0 release notes.
 

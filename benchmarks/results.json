@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2025-01-28T04:19:16Z",
-    "host": "mobilis",
+    "host": "linux-x86_64",
     "cpu": "AMD Ryzen 7 7435HS",
     "cores": 16,
     "memory_gib": 15,

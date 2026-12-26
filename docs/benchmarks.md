@@ -18,7 +18,7 @@ methodology and limitations alongside the numbers.
 
 | | |
 | --- | --- |
-| Host | `mobilis`, one Linux machine, broker and clients on loopback |
+| Host | One Linux machine, broker and clients on loopback |
 | CPU | AMD Ryzen 7 7435HS, 8 cores, 16 hardware threads |
 | Memory | 15 GiB |
 | Kernel | 7.3.6-zen1-1-zen |

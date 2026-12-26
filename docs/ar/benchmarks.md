@@ -19,7 +19,7 @@ make bench     # builds bin/fluxbench and writes benchmarks/results.json
 
 | | |
 | --- | --- |
-| الجهاز | `mobilis`، جهاز Linux واحد، الوسيط والعملاء على الواجهة المرجعية |
+| الجهاز |  جهاز Linux واحد، الوسيط والعملاء على الواجهة المرجعية |
 | المعالج | AMD Ryzen 7 7435HS، 8 أنوية، 16 خيطًا عتاديًا |
 | الذاكرة | 15 GiB |
 | النواة | 7.3.6-zen1-1-zen |
